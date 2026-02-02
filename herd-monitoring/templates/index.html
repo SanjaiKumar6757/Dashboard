@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSecure Herd Monitor</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <!-- Socket.IO -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <h1><i class="fas fa-satellite-dish"></i> GeoSecure Herd Monitor</h1>
+            <div class="system-status">
+                <span class="status-indicator online"></span> System Online
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+
+            <!-- Map Section -->
+            <section class="map-section glass-panel">
+                <h2>Live Geospatial Tracking</h2>
+                <div id="map"></div>
+                <div class="map-overlay">
+                    <div class="legend-item"><span class="dot safe"></span> Safe</div>
+                    <div class="legend-item"><span class="dot alert"></span> Alert</div>
+                </div>
+            </section>
+
+            <!-- Sidebar: Stats & Logs -->
+            <aside class="sidebar">
+
+                <!-- Herd Overview -->
+                <div class="stats-panel glass-panel">
+                    <h2>Herd Health</h2>
+                    <div id="animal-cards" class="cards-container">
+                        <!-- Animal Cards injected via JS -->
+                        <div class="loading">Waiting for data...</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-panel glass-panel">
+                    <h2>Activity Trends</h2>
+                    <canvas id="activityChart"></canvas>
+                </div>
+
+                <!-- Alert Log -->
+                <div class="log-panel glass-panel">
+                    <h2>Security Log</h2>
+                    <div id="alert-log" class="log-container">
+                        <!-- Logs injected here -->
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
